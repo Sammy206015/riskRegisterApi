@@ -24,6 +24,10 @@ class RiskListSerializer(serializers.ModelSerializer):
         read_only=True,
         default=0
     )
+    
+    controls = serializers.StringRelatedField(
+        many=True,
+        read_only=True)
 
     processes = serializers.StringRelatedField(many=True)
 
@@ -42,6 +46,7 @@ class RiskListSerializer(serializers.ModelSerializer):
             "department_name",
             "category_name",
             "controls_count",
+            "controls",
             "processes",
             "created_at",
         ]
