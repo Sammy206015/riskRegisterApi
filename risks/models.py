@@ -73,7 +73,7 @@ class Risk(models.Model):
         return self.title
     
 class UserProfile(models.Model):
-    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name = "profile")
     tenant = models.ForeignKey(Tenant, on_delete=models.CASCADE, related_name="user_profiles")
     
     def __str__(self):
